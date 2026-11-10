@@ -11,6 +11,7 @@ INSTALLED_APPS = [
     "django.contrib.auth",
     "django.contrib.sessions",
     "apps.ratings",
+    "apps.accounts"
 ]
 MIDDLEWARE = [
      "django.contrib.sessions.middleware.SessionMiddleware",
@@ -27,3 +28,18 @@ DATABASES = {
         "PORT": os.getenv("POSTGRES_PORT", "5432"),
     }
 }
+TEMPLATES = [
+    {
+        "BACKEND" : "django.template.backends.django.DjangoTemplates",
+        "DIRS": [BASE_DIR/ "templates"],
+        "APP_DIRS": True,
+        "OPTIONS": {
+                "context_processors": [
+                "django.template.context_processors.request",
+                "django.contrib.auth.context_processors.auth",
+            ],
+        },
+    },
+]
+LOGIN_REDIRECT_URL = "/movies/"
+LOGOUT_REDIRECT_URL = "/accounts/login/"
