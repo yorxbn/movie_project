@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Каталог фильмов</title>
+</head>
+<body>
+    <h1>Каталог фильмов</h1>
+
+    <form method="get">
+        <input
+            type="search"
+            name="q"
+            value="{{ query }}"
+            placeholder="Название фильма"
+        >
+        <button type="submit">Найти</button>
+        <a href="{% url 'movie_list' %}">Сбросить поиск</a>
+    </form>
+
+    {% for movie in page %}
+        <p>
+            <a href="{% url 'movie_detail' movie.id %}">
+                {{ movie.title }}
+            </a>
+            {% if movie.year %}
+                — {{ movie.year }}
+            {% endif %}
+        </p>
+    {% empty %}
+        <p>Фильмы не найдены.</p>
+    {% endfor %}
+
+    <nav aria-label="Страницы каталога">
+        {% if page.has_previous %}
+            <a href="?q={{ query|urlencode }}&amp;page={{ page.previous_page_number }}">
+                Назад
+            </a>
+        {% endif %}
+
+        <span>
+            Страница {{ page.number }} из {{ page.paginator.num_pages }}
+        </span>
+
+        {% if page.has_next %}
+            <a href="?q={{ query|urlencode }}&amp;page={{ page.next_page_number }}">
+                Далее
+            </a>
+        {% endif %}
+    </nav>
+</body>
+</html>

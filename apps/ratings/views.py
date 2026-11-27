@@ -5,6 +5,7 @@ from django.views.decorators.http import require_POST
 from apps.movies.models import Movie
 from .forms import RatingForm
 from .models import Rating
+from django.shortcuts import redirect
 
 @require_POST
 @csrf_protect
@@ -21,9 +22,6 @@ def rate_movie(request,movie_id):
         movie = movie,
         defaults ={"value":form.cleaned_data["value"],},
     )
-    return JsonResponse({
-        "movie_id":movie.id,
-        "value" :rating.value,
-        "created": created,
+    return redirect("movie_detail",movie_id= movie.id)
 
-    })
+    

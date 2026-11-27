@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ movie.title }}</title>
+</head>
+<body>
+    <h1>{{ movie.title }}</h1>
+<p>{{ movie.description }}</p>
+    <form method="post" action = "{% url 'rate_movie' movie.id %}">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Сохранить оценку</button>
+    </form>
+</body>
+</html>
