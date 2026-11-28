@@ -12,5 +12,14 @@
         {{ form.as_p }}
         <button type="submit">Сохранить оценку</button>
     </form>
+    {# #ML (garnacho) — вывод похожих фильмов #}
+    {% if recommendation %}
+        <h2>Похожие фильмы</h2>
+        <ol>
+            {% for film in recommendation %}
+                <li><a href="{% url 'movie_detail' film.id %}">{{ film.title }}</a></li>
+            {% endfor %}
+        </ol>
+    {% endif %}
 </body>
 </html>
