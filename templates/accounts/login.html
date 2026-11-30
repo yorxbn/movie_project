@@ -12,5 +12,7 @@
         <input type="hidden" name="next" value="{{ next }}">
         <button type="submit">Войти</button>
     </form>
+    <p>Нет аккаунта? <a href="{% url 'register' %}">Зарегистрироваться</a></p>
+    <a href="{% url 'movie_list' %}">К каталогу</a>
 </body>
 </html>

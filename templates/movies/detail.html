@@ -5,13 +5,49 @@
     <title>{{ movie.title }}</title>
 </head>
 <body>
+    {% include "includes/account_nav.html" %}
+    {% for message in messages %}
+        <p>{{ message }}</p>
+    {% endfor %}
     <h1>{{ movie.title }}</h1>
-<p>{{ movie.description }}</p>
-    <form method="post" action = "{% url 'rate_movie' movie.id %}">
-        {% csrf_token %}
-        {{ form.as_p }}
-        <button type="submit">Сохранить оценку</button>
-    </form>
+    {% if movie.poster_url %}
+        <img src="{{ movie.poster_url }}" alt="Постер фильма «{{ movie.title }}»" width="250" loading="lazy" onerror="this.hidden = true; this.nextElementSibling.hidden = false;">
+        <p hidden>Постер недоступен.</p>
+    {% else %}
+        <p>Постер отсутствует.</p>
+    {% endif %}
+
+    <p>Год: {{ movie.year|default_if_none:"Не указан" }}</p>
+    <p>
+        Жанры:
+        {% for genre in movie.genres.all %}
+            {{ genre.name }}{% if not forloop.last %}, {% endif %}
+        {% empty %}
+            не указаны
+        {% endfor %}
+    </p>
+    <p>
+        Режиссёры:
+        {% for director in movie.directors.all %}
+            {{ director.name }}{% if not forloop.last %}, {% endif %}
+        {% empty %}
+            не указаны
+        {% endfor %}
+    </p>
+    <p>Рейтинг TMDB (0–10): {{ movie.external_rating|default_if_none:"Нет данных" }}</p>
+    <p>Количество голосов TMDB: {{ movie.external_vote_count|default_if_none:"Нет данных" }}</p>
+    <p>{{ movie.description|default:"Описание отсутствует." }}</p>
+
+    <h2>Ваша оценка (1–5)</h2>
+    {% if user.is_authenticated %}
+        <form method="post" action="{% url 'rate_movie' movie.id %}">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit">Сохранить оценку</button>
+        </form>
+    {% else %}
+        <p>Войдите в аккаунт, чтобы поставить оценку.</p>
+    {% endif %}
     {# #ML (garnacho) — вывод похожих фильмов #}
     {% if recommendation %}
         <h2>Похожие фильмы</h2>

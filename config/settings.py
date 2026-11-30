@@ -11,12 +11,16 @@ INSTALLED_APPS = [
     "django.contrib.auth",
     "django.contrib.sessions",
     "apps.ratings",
-    "apps.accounts"
+    "apps.accounts",
+    "django.contrib.admin",
+    "django.contrib.messages",
+    "django.contrib.staticfiles",
 ]
 MIDDLEWARE = [
      "django.contrib.sessions.middleware.SessionMiddleware",
      "django.middleware.csrf.CsrfViewMiddleware",
     "django.contrib.auth.middleware.AuthenticationMiddleware",
+    "django.contrib.messages.middleware.MessageMiddleware",
 ]
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 DATABASES = {
@@ -36,6 +40,7 @@ TEMPLATES = [
         "APP_DIRS": True,
         "OPTIONS": {
                 "context_processors": [
+                "django.contrib.messages.context_processors.messages",
                 "django.template.context_processors.request",
                 "django.contrib.auth.context_processors.auth",
             ],
@@ -44,3 +49,4 @@ TEMPLATES = [
 ]
 LOGIN_REDIRECT_URL = "/movies/"
 LOGOUT_REDIRECT_URL = "/accounts/login/"
+STATIC_URL = "/static/"
