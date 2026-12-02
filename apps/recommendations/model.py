@@ -19,11 +19,9 @@ def recommend_similar(movie_id, movies, limit=3):
     similarity_by_id = {}
     if any(words_in(text) for text in descriptions):
         vectors = vectorizer.fit_transform(descriptions)
-        print(vectors.shape)
         target_index = movie_ids.index(movie_id)
         similarities = cosine_similarity(vectors[target_index], vectors)[0]
         similarity_by_id = dict(zip(movie_ids, similarities))
-        print(similarities.round(2))
 
     target_genres = catalog[movie_id]["genres"]
     target_directors = catalog[movie_id]["directors"]
