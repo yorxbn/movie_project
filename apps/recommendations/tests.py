@@ -30,7 +30,7 @@ class RecommendSimilarTests(unittest.TestCase):
         result = recommend_similar(42, MOVIES, limit = 1)
         self.assertEqual(len(result), 1)
 
-    def test_equal_score_sorted_by_rating(self):
+    def test_score_sorted_by_rating(self):
         movies = [
             {"id": 1, "genres": ["Comedy"], "directors": [], "external_rating": 7.0},
             {"id": 2, "genres": ["Comedy"], "directors": [], "external_rating": 6.0},
@@ -38,3 +38,15 @@ class RecommendSimilarTests(unittest.TestCase):
         ]
         result = recommend_similar(1, movies)
         self.assertEqual(result, [3,2])
+
+    def test_score_sorted_whithout_rating(self):
+        movies = [
+            {"id": 1, "description": "astronaut explores planet",
+             "genres": ["Drama"], "directors": [], "external_rating": 8.0},
+            {"id": 2, "description": "astronaut explores space",
+             "genres": ["Drama"], "directors": [], "external_rating": 6.0},
+            {"id": 3, "description": "detective solves murder",
+             "genres": ["Drama"], "directors": [], "external_rating": 9.0},
+        ]
+        result = recommend_similar(1, movies)
+        self.assertEqual(result, [2, 3])
