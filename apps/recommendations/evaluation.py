@@ -53,7 +53,7 @@ def load_liked_movies():
     return liked
 
 # my
-def hit_rate(movies, liked, limit=10):
+def hit_rate(movies, liked, limit=10, **weights):
     catalog_ids = {movie["id"] for movie in movies}
     hits = 0
     checked = 0
@@ -63,7 +63,9 @@ def hit_rate(movies, liked, limit=10):
         if len(movie_ids) < 2:
             continue
         source_id = movie_ids[0]
-        recommendations = recommend_similar(source_id, movies, limit=limit, text_index=text_index)
+        recommendations = recommend_similar(
+            source_id, movies, limit=limit, text_index=text_index, **weights
+        )
         if set(recommendations) & set(movie_ids[1:]):
             hits += 1
         checked += 1
