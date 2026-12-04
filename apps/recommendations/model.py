@@ -1,7 +1,8 @@
+import math
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics.pairwise import cosine_similarity
 
-def recommend_similar(movie_id, movies, limit=3):
+def recommend_similar(movie_id, movies, limit=3, popularity_weight=1):
     catalog = {movie["id"]: movie for movie in movies}
 
     if movie_id not in catalog:
@@ -25,6 +26,7 @@ def recommend_similar(movie_id, movies, limit=3):
 
     target_genres = catalog[movie_id]["genres"]
     target_directors = catalog[movie_id]["directors"]
+    max_votes = max(movie.get("external_vote_count") or 0 for movie in movies)
     matches = []
 
     for candidate_id, candidate in catalog.items():
@@ -43,6 +45,9 @@ def recommend_similar(movie_id, movies, limit=3):
                 score += 1
 
         if score > 0:
+            votes = candidate.get("external_vote_count") or 0
+            if max_votes > 0:
+                score += popularity_weight * math.log1p(votes) / math.log1p(max_votes)
             rating = candidate.get("external_rating") or 0
             matches.append((candidate_id, score, rating))
 

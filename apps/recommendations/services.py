@@ -11,5 +11,6 @@ def movie_to_direct(movie):
         "directors": [director.name for director in movie.directors.all()],
         "description": movie.description,
         "external_rating": movie.external_rating,
+        "external_vote_count": movie.external_vote_count,
     }
 
