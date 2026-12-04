@@ -15,7 +15,16 @@ def build_text_index(movies):
     return movie_ids, vectors
 
 
-def recommend_similar(movie_id, movies, limit=3, popularity_weight=1, text_index=None):
+def recommend_similar(
+    movie_id,
+    movies,
+    limit=3,
+    genre_weight=1,
+    director_weight=1,
+    description_weight=1,
+    popularity_weight=1,
+    text_index=None,
+):
     catalog = {movie["id"]: movie for movie in movies}
 
     if movie_id not in catalog:
@@ -41,15 +50,15 @@ def recommend_similar(movie_id, movies, limit=3, popularity_weight=1, text_index
             continue
 
         candidate_genres = candidate["genres"]
-        score = similarity_by_id.get(candidate_id, 0)
+        score = description_weight * similarity_by_id.get(candidate_id, 0)
 
         for genre in target_genres:
             if genre in candidate_genres:
-                score += 1
+                score += genre_weight
 
         for director in target_directors:
             if director in candidate["directors"]:
-                score += 1
+                score += director_weight
 
         if score > 0:
             votes = candidate.get("external_vote_count") or 0
