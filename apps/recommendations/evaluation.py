@@ -2,7 +2,7 @@ import ast
 import csv
 from pathlib import Path
 from collections import defaultdict
-from apps.recommendations.model import recommend_similar
+from apps.recommendations.model import build_text_index, recommend_similar
 
 
 DATA_DIR = Path(__file__).resolve().parents[3] / "archive"
@@ -57,12 +57,13 @@ def hit_rate(movies, liked, limit=10):
     catalog_ids = {movie["id"] for movie in movies}
     hits = 0
     checked = 0
+    text_index = build_text_index(movies)
     for user_id, movie_ids in liked.items():
         movie_ids = sorted(movie_ids & catalog_ids)
         if len(movie_ids) < 2:
             continue
         source_id = movie_ids[0]
-        recommendations = recommend_similar(source_id, movies, limit=limit)
+        recommendations = recommend_similar(source_id, movies, limit=limit, text_index=text_index)
         if set(recommendations) & set(movie_ids[1:]):
             hits += 1
         checked += 1

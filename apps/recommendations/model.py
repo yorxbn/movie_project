@@ -2,27 +2,34 @@ import math
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics.pairwise import cosine_similarity
 
-def recommend_similar(movie_id, movies, limit=3, popularity_weight=1):
+def build_text_index(movies):
+    movie_ids = [movie["id"] for movie in movies]
+    descriptions = [movie.get("description") or "" for movie in movies]
+    vectorizer = TfidfVectorizer(stop_words="english")
+    words_in = vectorizer.build_analyzer()
+
+    if not any(words_in(text) for text in descriptions):
+        return movie_ids, None
+
+    vectors = vectorizer.fit_transform(descriptions)
+    return movie_ids, vectors
+
+
+def recommend_similar(movie_id, movies, limit=3, popularity_weight=1, text_index=None):
     catalog = {movie["id"]: movie for movie in movies}
 
     if movie_id not in catalog:
         return []
-    
-    movie_ids = list(catalog)
 
-    descriptions = [
-        catalog[current_id].get("description") or ""
-        for current_id in movie_ids
-    ]
+    if text_index is None:
+        text_index = build_text_index(movies)
+    index_ids, vectors = text_index
 
-    vectorizer = TfidfVectorizer(stop_words="english")
-    words_in = vectorizer.build_analyzer()
     similarity_by_id = {}
-    if any(words_in(text) for text in descriptions):
-        vectors = vectorizer.fit_transform(descriptions)
-        target_index = movie_ids.index(movie_id)
+    if vectors is not None:
+        target_index = index_ids.index(movie_id)
         similarities = cosine_similarity(vectors[target_index], vectors)[0]
-        similarity_by_id = dict(zip(movie_ids, similarities))
+        similarity_by_id = dict(zip(index_ids, similarities))
 
     target_genres = catalog[movie_id]["genres"]
     target_directors = catalog[movie_id]["directors"]
