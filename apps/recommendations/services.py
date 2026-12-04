@@ -1,8 +1,14 @@
-from .model import recommend_similar
+from .model import build_text_index, recommend_similar
 
-def get_recommendations(movie_id, movies, limit = 3):
+_text_index = None
+
+
+def get_recommendations(movie_id, movies, limit=3):
+    global _text_index
     catalog = [movie_to_direct(movie) for movie in movies]
-    return recommend_similar(movie_id, catalog, limit=limit)
+    if _text_index is None or movie_id not in _text_index[0]:
+        _text_index = build_text_index(catalog)
+    return recommend_similar(movie_id, catalog, limit=limit, text_index=_text_index)
 
 def movie_to_direct(movie):
     return{
