@@ -1,27 +1,36 @@
 from django.core.paginator import Paginator
 from django.shortcuts import get_object_or_404
 from django.http import JsonResponse
+from django.shortcuts import render
+from apps.ratings.forms import RatingForm
 from .models import Movie
+from apps.ratings.models import Rating
+from apps.recommendations.services import get_recommendations  #ML (garnacho)
+
 def movie_list(request):
     query= request.GET.get("q", "").strip()
     movies = Movie.objects.order_by("title", "id")
     if query:
         movies = movies.filter(title__icontains=query)
     page = Paginator(movies.values("id", "title", "year"),20).get_page(request.GET.get("page",1))
-    return JsonResponse({
-        "movies":list(page.object_list),
-        "page": page.number,
-        "total_pages": page.paginator.num_pages,
-    })
+    return render(
+        request,
+        "movies/list.html",
+        {"page":page , "query":query},
+        )
 def movie_detail(request, movie_id):
     movie = get_object_or_404(Movie, id = movie_id)
-    return JsonResponse({
-        "id":movie.id,
-        "title":movie.title,
-        "year":movie.year,
-        "description":movie.description,
-        "poster_path":movie.poster_path,
-        "external_rating":movie.external_rating,
-        "genres":list(movie.genres.values_list("name", flat = True)),
-        "directors":list(movie.directors.values_list("name", flat = True)),
+    #ML (garnacho) — подбор похожих фильмов для карточки.
+    catalog = Movie.objects.prefetch_related("genres", "directors")
+    recommendation_ids = get_recommendations(movie.id, catalog)
+    movies_by_id = {movie.id: movie for movie in catalog}
+    recommendations = [movies_by_id[mid] for mid in recommendation_ids]
+    rating = None
+    if request.user.is_authenticated:
+        rating = Rating.objects.filter(user=request.user, movie=movie).first()
+    form=RatingForm(instance = rating)
+    return render(request, "movies/detail.html", {
+        "movie": movie,
+        "form": form,
+        "recommendation": recommendations,  #ML (garnacho)
     })

@@ -1,0 +1,13 @@
+<nav aria-label="Аккаунт и каталог">
+    <a href="{% url 'movie_list' %}">Каталог</a>
+    {% if user.is_authenticated %}
+        <p>Вы вошли как {{ user.username }}.</p>
+        <form method="post" action="{% url 'logout' %}">
+            {% csrf_token %}
+            <button type="submit">Выйти</button>
+        </form>
+    {% else %}
+        <a href="{% url 'login' %}?next={{ request.get_full_path|urlencode }}">Войти</a>
+        <a href="{% url 'register' %}">Регистрация</a>
+    {% endif %}
+</nav>
