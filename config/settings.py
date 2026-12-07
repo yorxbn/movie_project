@@ -49,4 +49,6 @@ TEMPLATES = [
 ]
 LOGIN_REDIRECT_URL = "/movies/"
 LOGOUT_REDIRECT_URL = "/accounts/login/"
+LANGUAGE_CODE = "ru"
 STATIC_URL = "/static/"
+STATICFILES_DIRS = [BASE_DIR / "static"]

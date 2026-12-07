@@ -1,61 +1,86 @@
-<!doctype html>
-<html lang="ru">
-<head>
-    <meta charset="UTF-8">
-    <title>{{ movie.title }}</title>
-</head>
-<body>
-    {% include "includes/account_nav.html" %}
-    {% for message in messages %}
-        <p>{{ message }}</p>
-    {% endfor %}
-    <h1>{{ movie.title }}</h1>
-    {% if movie.poster_url %}
-        <img src="{{ movie.poster_url }}" alt="Постер фильма «{{ movie.title }}»" width="250" loading="lazy" onerror="this.hidden = true; this.nextElementSibling.hidden = false;">
-        <p hidden>Постер недоступен.</p>
-    {% else %}
-        <p>Постер отсутствует.</p>
-    {% endif %}
+{% extends "base.html" %}
 
-    <p>Год: {{ movie.year|default_if_none:"Не указан" }}</p>
-    <p>
-        Жанры:
-        {% for genre in movie.genres.all %}
-            {{ genre.name }}{% if not forloop.last %}, {% endif %}
-        {% empty %}
-            не указаны
-        {% endfor %}
-    </p>
-    <p>
-        Режиссёры:
-        {% for director in movie.directors.all %}
-            {{ director.name }}{% if not forloop.last %}, {% endif %}
-        {% empty %}
-            не указаны
-        {% endfor %}
-    </p>
-    <p>Рейтинг TMDB (0–10): {{ movie.external_rating|default_if_none:"Нет данных" }}</p>
-    <p>Количество голосов TMDB: {{ movie.external_vote_count|default_if_none:"Нет данных" }}</p>
-    <p>{{ movie.description|default:"Описание отсутствует." }}</p>
+{% block title %}{{ movie.title }}{% endblock %}
 
-    <h2>Ваша оценка (1–5)</h2>
-    {% if user.is_authenticated %}
-        <form method="post" action="{% url 'rate_movie' movie.id %}">
-            {% csrf_token %}
-            {{ form.as_p }}
-            <button type="submit">Сохранить оценку</button>
-        </form>
-    {% else %}
-        <p>Войдите в аккаунт, чтобы поставить оценку.</p>
-    {% endif %}
+{% block content %}
+    <article class="ticket">
+        <div class="ticket__main">
+            {% if movie.poster_url %}
+                <img class="ticket__poster" src="{{ movie.poster_url }}" alt="Постер фильма «{{ movie.title }}»" width="160" hidden onload="this.hidden = false;">
+            {% endif %}
+            <div>
+                <h1>{{ movie.title }}</h1>
+                <dl class="facts">
+                    <dt>Год</dt>
+                    <dd>{{ movie.year|default_if_none:"не указан" }}</dd>
+                    <dt>Жанры</dt>
+                    <dd>
+                        {% for genre in movie.genres.all %}
+                            {{ genre.name }}{% if not forloop.last %}, {% endif %}
+                        {% empty %}
+                            не указаны
+                        {% endfor %}
+                    </dd>
+                    <dt>Режиссёр</dt>
+                    <dd>
+                        {% for director in movie.directors.all %}
+                            {{ director.name }}{% if not forloop.last %}, {% endif %}
+                        {% empty %}
+                            не указан
+                        {% endfor %}
+                    </dd>
+                </dl>
+            </div>
+        </div>
+        <div class="ticket__stub">
+            {% if movie.external_rating is not None %}
+                <p class="stamp">{{ movie.external_rating|floatformat:1 }}</p>
+                <p>из 10 на TMDB</p>
+                <p>Голосов: {{ movie.external_vote_count|default_if_none:0|floatformat:"g" }}</p>
+            {% else %}
+                <p>Рейтинга TMDB пока нет</p>
+            {% endif %}
+        </div>
+    </article>
+
+    <p class="description">{{ movie.description|default:"Описания нет." }}</p>
+
+    <section class="block">
+        <h2>Ваша оценка</h2>
+        {% if user.is_authenticated %}
+            <form class="rate" method="post" action="{% url 'rate_movie' movie.id %}">
+                {% csrf_token %}
+                <fieldset>
+                    <legend>От 1 до 5, где 5 — очень понравилось</legend>
+                    {% for value in "12345" %}
+                        <label class="seat">
+                            <input type="radio" name="value" value="{{ value }}" required {% if form.value.value|stringformat:"s" == value %}checked{% endif %}>
+                            <span>{{ value }}</span>
+                        </label>
+                    {% endfor %}
+                </fieldset>
+                <button class="button" type="submit">Сохранить оценку</button>
+            </form>
+        {% else %}
+            <p><a href="{% url 'login' %}?next={{ request.get_full_path|urlencode }}">Войдите</a>, чтобы поставить оценку.</p>
+        {% endif %}
+    </section>
+
     {# #ML (garnacho) — вывод похожих фильмов #}
     {% if recommendation %}
-        <h2>Похожие фильмы</h2>
-        <ol>
-            {% for film in recommendation %}
-                <li><a href="{% url 'movie_detail' film.id %}">{{ film.title }}</a></li>
-            {% endfor %}
-        </ol>
+        <section class="block">
+            <h2>Похожие фильмы</h2>
+            <ul class="listing">
+                {% for film in recommendation %}
+                    <li>
+                        <a href="{% url 'movie_detail' film.id %}">
+                            <span class="listing__title">{{ film.title }}</span>
+                            <span class="listing__leader" aria-hidden="true"></span>
+                            <span class="listing__year">{{ film.year|default_if_none:"" }}</span>
+                        </a>
+                    </li>
+                {% endfor %}
+            </ul>
+        </section>
     {% endif %}
-</body>
-</html>
+{% endblock %}
