@@ -1,6 +1,7 @@
 import math
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics.pairwise import cosine_similarity
+from collections import defaultdict
 
 def build_text_index(movies):
     movie_ids = [movie["id"] for movie in movies]
@@ -73,6 +74,44 @@ def recommend_similar(
         candidate_id
         for candidate_id, score, rating in matches[:limit]
     ]
+
+
+def popular_movies(movies, rated_ids, limit=10):
+    candidates = [movie for movie in movies if movie["id"] not in rated_ids]
+    candidates.sort(key=lambda movie: (-(movie.get("external_vote_count") or 0), movie["id"]))
+    return [movie["id"] for movie in candidates[:limit]]
+
+
+def recommend_for_user(
+    liked_ids, rated_ids, movies, limit=10, per_movie=20,
+    community_counts=None, community_weight=2, text_index=None,
+):
+    if text_index is None:
+        text_index = build_text_index(movies)
+
+    points = defaultdict(int)
+    for liked_id in liked_ids:
+        similar = recommend_similar(liked_id, movies, limit=per_movie, text_index=text_index)
+        for place, candidate_id in enumerate(similar):
+            if candidate_id in rated_ids:
+                continue
+            points[candidate_id] += per_movie - place
+
+    if not points:
+        return popular_movies(movies, rated_ids, limit)
+
+    top_points = max(points.values())
+    max_count = max(community_counts.values()) if community_counts else 0
+    scores = {}
+    for movie_id, movie_points in points.items():
+        score = movie_points / top_points
+        if max_count > 0:
+            count = community_counts.get(movie_id, 0)
+            score += community_weight * math.log1p(count) / math.log1p(max_count)
+        scores[movie_id] = score
+
+    ranked = sorted(scores, key=lambda movie_id: (-scores[movie_id], movie_id))
+    return ranked[:limit]
 
 
 if __name__ == "__main__":

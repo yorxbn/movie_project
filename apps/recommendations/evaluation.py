@@ -1,8 +1,8 @@
 import ast
 import csv
 from pathlib import Path
-from collections import defaultdict
-from apps.recommendations.model import build_text_index, recommend_similar
+from collections import Counter, defaultdict
+from apps.recommendations.model import build_text_index, recommend_for_user, recommend_similar
 
 
 DATA_DIR = Path(__file__).resolve().parents[3] / "archive"
@@ -73,7 +73,59 @@ def hit_rate(movies, liked, limit=10, **weights):
     return hits / checked, checked
 
 
+def load_ratings():
+    with open(DATA_DIR / "links_small.csv", encoding="utf-8", newline="") as file:
+        tmdb_by_movielens = {
+            row["movieId"]: int(row["tmdbId"])
+            for row in csv.DictReader(file)
+            if row["tmdbId"].isdigit()
+        }
+
+    ratings = defaultdict(list)
+    with open(DATA_DIR / "ratings_small.csv", encoding="utf-8", newline="") as file:
+        for row in csv.DictReader(file):
+            if row["movieId"] in tmdb_by_movielens:
+                movie_id = tmdb_by_movielens[row["movieId"]]
+                ratings[int(row["userId"])].append(
+                    (int(row["timestamp"]), movie_id, float(row["rating"]))
+                )
+    for rows in ratings.values():
+        rows.sort()
+    return ratings
+
+
+def for_you_hit_rate(movies, ratings, limit=10, known_share=0.8, max_liked=20):
+    catalog_ids = {movie["id"] for movie in movies}
+    users = []
+    for rows in ratings.values():
+        rows = [row for row in rows if row[1] in catalog_ids]
+        cut = int(len(rows) * known_share)
+        known, hidden = rows[:cut], rows[cut:]
+        hidden_liked = {movie_id for _, movie_id, rating in hidden if rating >= 4}
+        if hidden_liked:
+            users.append((known, hidden_liked))
+
+    community_counts = Counter(
+        movie_id for known, _ in users for _, movie_id, rating in known if rating >= 4
+    )
+    text_index = build_text_index(movies)
+    hits = 0
+    for known, hidden_liked in users:
+        liked_ids = [movie_id for _, movie_id, rating in known if rating >= 4][-max_liked:]
+        rated_ids = {movie_id for _, movie_id, _ in known}
+        recommendations = recommend_for_user(
+            liked_ids, rated_ids, movies, limit=limit,
+            community_counts=community_counts, text_index=text_index,
+        )
+        if set(recommendations) & hidden_liked:
+            hits += 1
+
+    return hits / len(users), len(users)
+
+
 if __name__ == "__main__":
-    rate, checked = hit_rate(load_movies(), load_liked_movies())
-    print(f"Проверено зрителей: {checked}")
-    print(f"Доля попаданий: {rate:.1%}")
+    movies = load_movies()
+    rate, checked = hit_rate(movies, load_liked_movies())
+    print(f"Похожие фильмы: проверено зрителей {checked}, попаданий {rate:.1%}")
+    rate, checked = for_you_hit_rate(movies, load_ratings())
+    print(f"Для тебя: проверено зрителей {checked}, попаданий {rate:.1%}")
