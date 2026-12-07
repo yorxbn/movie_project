@@ -1,14 +1,36 @@
-from .model import build_text_index, recommend_similar
+from django.db.models import Count
+
+from apps.ratings.models import Rating
+from .model import build_text_index, recommend_for_user, recommend_similar
 
 _text_index = None
 
 
-def get_recommendations(movie_id, movies, limit=3):
+def get_text_index(catalog):
     global _text_index
-    catalog = [movie_to_direct(movie) for movie in movies]
-    if _text_index is None or movie_id not in _text_index[0]:
+    if _text_index is None or len(_text_index[0]) != len(catalog):
         _text_index = build_text_index(catalog)
-    return recommend_similar(movie_id, catalog, limit=limit, text_index=_text_index)
+    return _text_index
+
+
+def get_recommendations(movie_id, movies, limit=5):
+    catalog = [movie_to_direct(movie) for movie in movies]
+    return recommend_similar(movie_id, catalog, limit=limit, text_index=get_text_index(catalog))
+
+
+def get_user_recommendations(user, movies, limit=10):
+    catalog = [movie_to_direct(movie) for movie in movies]
+    ratings = list(user.ratings.order_by("updated_at").values_list("movie_id", "value"))
+    liked_ids = [movie_id for movie_id, value in ratings if value >= 4][-20:]
+    rated_ids = {movie_id for movie_id, value in ratings}
+    community_counts = dict(
+        Rating.objects.filter(value__gte=4).values_list("movie_id").annotate(count=Count("id"))
+    )
+    return recommend_for_user(
+        liked_ids, rated_ids, catalog, limit=limit,
+        community_counts=community_counts, text_index=get_text_index(catalog),
+    )
+
 
 def movie_to_direct(movie):
     return{
@@ -19,4 +41,3 @@ def movie_to_direct(movie):
         "external_rating": movie.external_rating,
         "external_vote_count": movie.external_vote_count,
     }
-

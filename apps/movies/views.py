@@ -5,7 +5,8 @@ from django.shortcuts import render
 from apps.ratings.forms import RatingForm
 from .models import Movie
 from apps.ratings.models import Rating
-from apps.recommendations.services import get_recommendations  #ML (garnacho)
+from django.contrib.auth.decorators import login_required
+from apps.recommendations.services import get_recommendations, get_user_recommendations  #ML (garnacho)
 
 def movie_list(request):
     query= request.GET.get("q", "").strip()
@@ -33,4 +34,15 @@ def movie_detail(request, movie_id):
         "movie": movie,
         "form": form,
         "recommendation": recommendations,  #ML (garnacho)
+    })
+
+#ML (garnacho) — персональная подборка «Для тебя».
+@login_required
+def for_you(request):
+    catalog = Movie.objects.prefetch_related("genres", "directors")
+    recommendation_ids = get_user_recommendations(request.user, catalog)
+    movies_by_id = {movie.id: movie for movie in catalog}
+    return render(request, "movies/for_you.html", {
+        "recommendations": [movies_by_id[mid] for mid in recommendation_ids],
+        "has_liked": request.user.ratings.filter(value__gte=4).exists(),
     })

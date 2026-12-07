@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block title %}Для тебя{% endblock %}
+
+{% block content %}
+    <h1>Для тебя</h1>
+
+    {% if has_liked %}
+        <p class="lead">Фильмы, похожие на те, что вы оценили на 4 и 5. Чем больше оценок, тем точнее подборка.</p>
+    {% else %}
+        <p class="lead">Поставьте 4 или 5 фильмам, которые вам понравились, и здесь появится личная подборка. Пока показываем популярное.</p>
+    {% endif %}
+
+    <ol class="stubs">
+        {% for movie in recommendations %}
+            <li class="stub">
+                <span class="stub__seat">место <strong>{{ forloop.counter }}</strong></span>
+                <a class="stub__title" href="{% url 'movie_detail' movie.id %}">{{ movie.title }}</a>
+                <span class="stub__year">{{ movie.year|default_if_none:"" }}</span>
+            </li>
+        {% endfor %}
+    </ol>
+{% endblock %}

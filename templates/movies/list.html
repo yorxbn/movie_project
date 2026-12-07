@@ -1,53 +1,45 @@
-<!doctype html>
-<html lang="ru">
-<head>
-    <meta charset="UTF-8">
-    <title>Каталог фильмов</title>
-</head>
-<body>
-    {% include "includes/account_nav.html" %}
+{% extends "base.html" %}
+
+{% block title %}Каталог фильмов{% endblock %}
+
+{% block content %}
     <h1>Каталог фильмов</h1>
 
-    <form method="get">
+    <form class="search" method="get" role="search">
         <input
             type="search"
             name="q"
             value="{{ query }}"
             placeholder="Название фильма"
+            aria-label="Название фильма"
         >
-        <button type="submit">Найти</button>
-        <a href="{% url 'movie_list' %}">Сбросить поиск</a>
+        <button class="button" type="submit">Найти</button>
+        {% if query %}
+            <a href="{% url 'movie_list' %}">Сбросить поиск</a>
+        {% endif %}
     </form>
 
-    {% for movie in page %}
-        <p>
-            <a href="{% url 'movie_detail' movie.id %}">
-                {{ movie.title }}
-            </a>
-            {% if movie.year %}
-                — {{ movie.year }}
-            {% endif %}
-        </p>
-    {% empty %}
-        <p>Фильмы не найдены.</p>
-    {% endfor %}
+    <ul class="listing">
+        {% for movie in page %}
+            <li>
+                <a href="{% url 'movie_detail' movie.id %}">
+                    <span class="listing__title">{{ movie.title }}</span>
+                    <span class="listing__leader" aria-hidden="true"></span>
+                    <span class="listing__year">{{ movie.year|default_if_none:"" }}</span>
+                </a>
+            </li>
+        {% empty %}
+            <li class="empty">Ничего не нашлось. Попробуйте другое название или часть слова.</li>
+        {% endfor %}
+    </ul>
 
-    <nav aria-label="Страницы каталога">
+    <nav class="pager" aria-label="Страницы каталога">
         {% if page.has_previous %}
-            <a href="?q={{ query|urlencode }}&amp;page={{ page.previous_page_number }}">
-                Назад
-            </a>
+            <a href="?q={{ query|urlencode }}&amp;page={{ page.previous_page_number }}">Назад</a>
         {% endif %}
-
-        <span>
-            Страница {{ page.number }} из {{ page.paginator.num_pages }}
-        </span>
-
+        <span>Страница {{ page.number }} из {{ page.paginator.num_pages }}</span>
         {% if page.has_next %}
-            <a href="?q={{ query|urlencode }}&amp;page={{ page.next_page_number }}">
-                Далее
-            </a>
+            <a href="?q={{ query|urlencode }}&amp;page={{ page.next_page_number }}">Далее</a>
         {% endif %}
     </nav>
-</body>
-</html>
+{% endblock %}

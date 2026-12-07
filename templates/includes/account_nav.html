@@ -1,13 +1,17 @@
-<nav aria-label="Аккаунт и каталог">
-    <a href="{% url 'movie_list' %}">Каталог</a>
-    {% if user.is_authenticated %}
-        <p>Вы вошли как {{ user.username }}.</p>
-        <form method="post" action="{% url 'logout' %}">
-            {% csrf_token %}
-            <button type="submit">Выйти</button>
-        </form>
-    {% else %}
-        <a href="{% url 'login' %}?next={{ request.get_full_path|urlencode }}">Войти</a>
-        <a href="{% url 'register' %}">Регистрация</a>
-    {% endif %}
-</nav>
+<header class="site-header">
+    <a class="logo" href="{% url 'movie_list' %}">Фильмотека</a>
+    <nav class="site-nav" aria-label="Аккаунт и каталог">
+        <a href="{% url 'movie_list' %}">Каталог</a>
+        {% if user.is_authenticated %}
+            <a href="{% url 'for_you' %}">Для тебя</a>
+            <span class="site-nav__user">{{ user.username }}</span>
+            <form method="post" action="{% url 'logout' %}">
+                {% csrf_token %}
+                <button class="link-button" type="submit">Выйти</button>
+            </form>
+        {% else %}
+            <a href="{% url 'login' %}?next={{ request.get_full_path|urlencode }}">Войти</a>
+            <a href="{% url 'register' %}">Регистрация</a>
+        {% endif %}
+    </nav>
+</header>
