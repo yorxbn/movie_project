@@ -50,3 +50,43 @@ class RecommendSimilarTests(unittest.TestCase):
         ]
         result = recommend_similar(1, movies)
         self.assertEqual(result, [2, 3])
+
+class HybridRecommendationTests(unittest.TestCase):
+    def test_agreement_of_both_methods_promotes_movie(self):
+        from .hybrid_model import combine_recommendations
+
+        self.assertEqual(combine_recommendations([10, 20], [20, 30]), [20, 10, 30])
+
+    def test_weight_endpoints_reproduce_original_lists(self):
+        from .hybrid_model import combine_recommendations
+
+        self.assertEqual(
+            combine_recommendations([10, 20], [20, 30], content_weight=1),
+            [10, 20],
+        )
+        self.assertEqual(
+            combine_recommendations([10, 20], [20, 30], content_weight=0),
+            [20, 30],
+        )
+
+    def test_duplicates_do_not_add_extra_votes(self):
+        from .hybrid_model import combine_recommendations
+
+        self.assertEqual(
+            combine_recommendations([10, 10, 20], [20, 30]),
+            combine_recommendations([10, 20], [20, 30]),
+        )
+
+    def test_empty_ranking_and_limit(self):
+        from .hybrid_model import combine_recommendations
+
+        self.assertEqual(combine_recommendations([], [20, 30], limit=1), [20])
+        self.assertEqual(combine_recommendations([], []), [])
+
+    def test_training_uses_only_supplied_ratings(self):
+        from .ratings_model import predict_rating, train_model
+
+        model = train_model({1: [(100, 10, 4.0)]}, epoch_count=1)
+        self.assertEqual(set(model["movie_to_index"]), {10})
+        self.assertEqual(predict_rating(model, 1, 999), 4.0)
+        self.assertEqual(predict_rating(model, 999, 10), 4.0)
