@@ -13,6 +13,7 @@ MOVIES = [
      "genres": ["Crime"], "directors": ["Rian Johnson"], "external_rating": 7.9},
 ]
 
+# Похожие фильмы
 class RecommendSimilarTests(unittest.TestCase):
     def test_source_movie_is_excluded(self):
         result = recommend_similar(42, MOVIES)
@@ -51,6 +52,7 @@ class RecommendSimilarTests(unittest.TestCase):
         result = recommend_similar(1, movies)
         self.assertEqual(result, [2, 3])
 
+# Гибрид
 class HybridRecommendationTests(unittest.TestCase):
     def test_agreement_of_both_methods_promotes_movie(self):
         from .hybrid_model import combine_recommendations
@@ -83,6 +85,7 @@ class HybridRecommendationTests(unittest.TestCase):
         self.assertEqual(combine_recommendations([], [20, 30], limit=1), [20])
         self.assertEqual(combine_recommendations([], []), [])
 
+    # Обучение
     def test_training_uses_only_supplied_ratings(self):
         from .ratings_model import predict_rating, train_model
 

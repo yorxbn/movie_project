@@ -33,17 +33,21 @@ def train_model(
     if not training_ratings:
         raise ValueError("Для обучения нужны известные оценки.")
 
+    # Индексы
     user_ids = sorted({user_id for user_id, _, _ in training_ratings})
     movie_ids = sorted({movie_id for _, movie_id, _ in training_ratings})
     user_to_index = {user_id: index for index, user_id in enumerate(user_ids)}
     movie_to_index = {movie_id: index for index, movie_id in enumerate(movie_ids)}
 
+    # Начальные векторы
     random = np.random.default_rng(seed)
     user_factors = random.normal(0, 0.1, size=(len(user_ids), factor_count))
     movie_factors = random.normal(0, 0.1, size=(len(movie_ids), factor_count))
+    # Средняя оценка
     global_mean = float(np.mean([rating for _, _, rating in training_ratings]))
     rmse_history = []
 
+    # Обучение
     for epoch in range(epoch_count):
         random.shuffle(training_ratings)
 
@@ -53,11 +57,14 @@ def train_model(
             user_vector = user_factors[user_index]
             movie_vector = movie_factors[movie_index]
 
+            # Прогноз и ошибка
             prediction = global_mean + user_vector @ movie_vector
             error = actual_rating - prediction
+            # Исходные векторы
             old_user_vector = user_vector.copy()
             old_movie_vector = movie_vector.copy()
 
+            # Обновление векторов
             user_factors[user_index] += learning_rate * (
                 error * old_movie_vector - regularization * old_user_vector
             )
@@ -65,6 +72,7 @@ def train_model(
                 error * old_user_vector - regularization * old_movie_vector
             )
 
+        # RMSE на обучении
         squared_error_sum = 0.0
         for user_id, movie_id, actual_rating in training_ratings:
             prediction = global_mean + (
@@ -95,9 +103,7 @@ def predict_rating(model, user_id, movie_id):
     movie_index = model["movie_to_index"].get(movie_id)
 
     if user_index is not None and movie_index is not None:
-        prediction += (
-            model["user_factors"][user_index] @ model["movie_factors"][movie_index]
-        )
+        prediction += (model["user_factors"][user_index] @ model["movie_factors"][movie_index])
     return float(prediction)
 
 
@@ -123,6 +129,7 @@ if __name__ == "__main__":
     )
     model = train_model(known_by_user, verbose=True)
 
+    # RMSE на скрытых оценках
     test_squared_error_sum = 0.0
     baseline_squared_error_sum = 0.0
     test_count = 0
@@ -140,6 +147,7 @@ if __name__ == "__main__":
         print(f"RMSE на скрытых оценках: {test_rmse:.3f}")
         print(f"RMSE прогноза средней оценкой: {baseline_rmse:.3f}")
 
+    # Попадания
     checked_users = 0
     users_with_hits = 0
     for user_id, rows in hidden_by_user.items():

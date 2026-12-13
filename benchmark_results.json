@@ -1,0 +1,439 @@
+{
+  "protocol": {
+    "split": "Per-user chronological 80% train / 20% test, after catalog filtering",
+    "train_ratings": 79589,
+    "test_ratings": 20221,
+    "catalog_movies": 9082,
+    "total_users": 671,
+    "ranking_users": 659,
+    "positive_threshold": 4,
+    "top_k": 10,
+    "candidates": "Full catalog excluding all movies rated in train; no sampled negatives",
+    "test_ratings_for_unseen_movies": 1521,
+    "prediction_clipping": false,
+    "tie_breaker": "Ascending integer TMDB movie ID",
+    "hybrid_weight": "0.75 content / 0.25 MF, selected in the previous validation experiment",
+    "limitations": "One split and seed; test previously inspected; no significance claim or test-based tuning"
+  },
+  "environment": {
+    "python": "3.13.0",
+    "numpy": "2.5.5",
+    "scikit-learn": "1.9.1",
+    "scikit-surprise": "1.1.5",
+    "scipy": "1.18.1"
+  },
+  "data_sha256": {
+    "movies_metadata.csv": "37ec322786b136a24604564e55160be75f8937546f11cb1a990076971fa895fd",
+    "credits.csv": "b968359c8e77aebcb7329608378b3b11cc1834726e157aae934bc89f291458ec",
+    "links_small.csv": "772cb400f68f03cc61b112a544601d25571b168788dab7dc96f462d93059c49f",
+    "ratings_small.csv": "821795331fd974bbe7a8416f2a7eec2b548a485dedb47a073580b0a9a8a0a8d2"
+  },
+  "content_and_hybrid_evaluation_seconds": 91.95501970800251,
+  "results": {
+    "our_mf": {
+      "rmse": 0.9935298139916214,
+      "test_ratings": 20221,
+      "hits": 150,
+      "users": 659,
+      "hit_rate_at_10": 0.2276176024279211,
+      "train_seconds": 2.910162207997928,
+      "evaluation_seconds": 4.473212042001251,
+      "parameters": {
+        "factors": 20,
+        "epochs": 10,
+        "learning_rate": 0.01,
+        "regularization": 0.02,
+        "seed": 42,
+        "biases": false
+      }
+    },
+    "our_site_algorithm": {
+      "rmse": null,
+      "hits": 222,
+      "users": 659,
+      "hit_rate_at_10": 0.33687405159332323,
+      "parameters": {
+        "content_weight": 1.0,
+        "pool_per_method": 100
+      }
+    },
+    "our_hybrid": {
+      "rmse": null,
+      "hits": 224,
+      "users": 659,
+      "hit_rate_at_10": 0.33990895295902884,
+      "parameters": {
+        "content_weight": 0.75,
+        "pool_per_method": 100
+      }
+    },
+    "surprise_svd": {
+      "rmse": 0.9068940026312534,
+      "test_ratings": 20221,
+      "hits": 118,
+      "users": 659,
+      "hit_rate_at_10": 0.17905918057663125,
+      "parameters": {
+        "n_factors": 100,
+        "n_epochs": 20,
+        "biased": true,
+        "lr_all": 0.005,
+        "reg_all": 0.02,
+        "random_state": 42
+      },
+      "train_seconds": 0.2056278750023921,
+      "evaluation_seconds": 9.108365833002608
+    },
+    "surprise_knn_baseline": {
+      "rmse": 0.9450614915363759,
+      "test_ratings": 20221,
+      "hits": 4,
+      "users": 659,
+      "hit_rate_at_10": 0.006069802731411229,
+      "parameters": {
+        "k": 40,
+        "min_k": 1,
+        "sim_options": {
+          "name": "pearson_baseline",
+          "user_based": true
+        },
+        "bsl_options": {
+          "method": "als",
+          "n_epochs": 10,
+          "reg_u": 15,
+          "reg_i": 10
+        }
+      },
+      "train_seconds": 0.05090037499758182,
+      "evaluation_seconds": 25.214136000002327
+    }
+  },
+  "experiment_date": "2026-12-13",
+  "knn_diagnostic_examples": [
+    {
+      "user": 1,
+      "top_10": [
+        {
+          "id": 39514,
+          "prediction": 5.44498257200809,
+          "train_rating_count": 13,
+          "actual_neighbors": 3
+        },
+        {
+          "id": 99,
+          "prediction": 5.404025266789736,
+          "train_rating_count": 18,
+          "actual_neighbors": 1
+        },
+        {
+          "id": 139,
+          "prediction": 5.404025266789736,
+          "train_rating_count": 2,
+          "actual_neighbors": 1
+        },
+        {
+          "id": 10613,
+          "prediction": 5.404025266789736,
+          "train_rating_count": 1,
+          "actual_neighbors": 1
+        },
+        {
+          "id": 17295,
+          "prediction": 5.404025266789736,
+          "train_rating_count": 5,
+          "actual_neighbors": 1
+        },
+        {
+          "id": 19348,
+          "prediction": 5.404025266789736,
+          "train_rating_count": 2,
+          "actual_neighbors": 1
+        },
+        {
+          "id": 25284,
+          "prediction": 5.404025266789736,
+          "train_rating_count": 3,
+          "actual_neighbors": 1
+        },
+        {
+          "id": 35650,
+          "prediction": 5.404025266789736,
+          "train_rating_count": 1,
+          "actual_neighbors": 1
+        },
+        {
+          "id": 46738,
+          "prediction": 5.404025266789736,
+          "train_rating_count": 2,
+          "actual_neighbors": 1
+        },
+        {
+          "id": 125707,
+          "prediction": 5.404025266789736,
+          "train_rating_count": 1,
+          "actual_neighbors": 1
+        }
+      ]
+    },
+    {
+      "user": 2,
+      "top_10": [
+        {
+          "id": 28178,
+          "prediction": 6.2365405474973015,
+          "train_rating_count": 5,
+          "actual_neighbors": 1
+        },
+        {
+          "id": 91551,
+          "prediction": 6.2365405474973015,
+          "train_rating_count": 1,
+          "actual_neighbors": 1
+        },
+        {
+          "id": 203833,
+          "prediction": 6.2365405474973015,
+          "train_rating_count": 1,
+          "actual_neighbors": 1
+        },
+        {
+          "id": 13976,
+          "prediction": 5.953139863825328,
+          "train_rating_count": 1,
+          "actual_neighbors": 1
+        },
+        {
+          "id": 16307,
+          "prediction": 5.953139863825328,
+          "train_rating_count": 2,
+          "actual_neighbors": 1
+        },
+        {
+          "id": 18415,
+          "prediction": 5.953139863825328,
+          "train_rating_count": 2,
+          "actual_neighbors": 1
+        },
+        {
+          "id": 1496,
+          "prediction": 5.660229111590288,
+          "train_rating_count": 1,
+          "actual_neighbors": 1
+        },
+        {
+          "id": 8424,
+          "prediction": 5.660229111590288,
+          "train_rating_count": 1,
+          "actual_neighbors": 1
+        },
+        {
+          "id": 39002,
+          "prediction": 5.660229111590288,
+          "train_rating_count": 2,
+          "actual_neighbors": 1
+        },
+        {
+          "id": 41394,
+          "prediction": 5.660229111590288,
+          "train_rating_count": 1,
+          "actual_neighbors": 1
+        }
+      ]
+    },
+    {
+      "user": 3,
+      "top_10": [
+        {
+          "id": 91551,
+          "prediction": 6.118026000041726,
+          "train_rating_count": 1,
+          "actual_neighbors": 1
+        },
+        {
+          "id": 203833,
+          "prediction": 6.118026000041726,
+          "train_rating_count": 1,
+          "actual_neighbors": 1
+        },
+        {
+          "id": 38778,
+          "prediction": 5.902767769332989,
+          "train_rating_count": 3,
+          "actual_neighbors": 1
+        },
+        {
+          "id": 12877,
+          "prediction": 5.834625316369753,
+          "train_rating_count": 2,
+          "actual_neighbors": 1
+        },
+        {
+          "id": 13976,
+          "prediction": 5.834625316369753,
+          "train_rating_count": 1,
+          "actual_neighbors": 1
+        },
+        {
+          "id": 18415,
+          "prediction": 5.834625316369753,
+          "train_rating_count": 2,
+          "actual_neighbors": 1
+        },
+        {
+          "id": 270303,
+          "prediction": 5.834625316369753,
+          "train_rating_count": 2,
+          "actual_neighbors": 1
+        },
+        {
+          "id": 6972,
+          "prediction": 5.618026000041726,
+          "train_rating_count": 3,
+          "actual_neighbors": 1
+        },
+        {
+          "id": 11398,
+          "prediction": 5.476219594596197,
+          "train_rating_count": 1,
+          "actual_neighbors": 1
+        },
+        {
+          "id": 23618,
+          "prediction": 5.476219594596197,
+          "train_rating_count": 5,
+          "actual_neighbors": 1
+        }
+      ]
+    },
+    {
+      "user": 4,
+      "top_10": [
+        {
+          "id": 11655,
+          "prediction": 6.987191263223277,
+          "train_rating_count": 2,
+          "actual_neighbors": 1
+        },
+        {
+          "id": 11828,
+          "prediction": 6.987191263223277,
+          "train_rating_count": 1,
+          "actual_neighbors": 1
+        },
+        {
+          "id": 18905,
+          "prediction": 6.987191263223277,
+          "train_rating_count": 1,
+          "actual_neighbors": 1
+        },
+        {
+          "id": 47686,
+          "prediction": 6.987191263223277,
+          "train_rating_count": 1,
+          "actual_neighbors": 1
+        },
+        {
+          "id": 55936,
+          "prediction": 6.987191263223277,
+          "train_rating_count": 1,
+          "actual_neighbors": 1
+        },
+        {
+          "id": 62695,
+          "prediction": 6.987191263223277,
+          "train_rating_count": 1,
+          "actual_neighbors": 1
+        },
+        {
+          "id": 83500,
+          "prediction": 6.987191263223277,
+          "train_rating_count": 1,
+          "actual_neighbors": 1
+        },
+        {
+          "id": 13976,
+          "prediction": 6.570718469646004,
+          "train_rating_count": 1,
+          "actual_neighbors": 1
+        },
+        {
+          "id": 18415,
+          "prediction": 6.570718469646004,
+          "train_rating_count": 2,
+          "actual_neighbors": 1
+        },
+        {
+          "id": 979,
+          "prediction": 6.570718469646003,
+          "train_rating_count": 3,
+          "actual_neighbors": 1
+        }
+      ]
+    },
+    {
+      "user": 5,
+      "top_10": [
+        {
+          "id": 13976,
+          "prediction": 6.133739907986169,
+          "train_rating_count": 1,
+          "actual_neighbors": 1
+        },
+        {
+          "id": 16307,
+          "prediction": 6.133739907986169,
+          "train_rating_count": 2,
+          "actual_neighbors": 1
+        },
+        {
+          "id": 12877,
+          "prediction": 6.008525075754893,
+          "train_rating_count": 2,
+          "actual_neighbors": 2
+        },
+        {
+          "id": 270303,
+          "prediction": 5.949501256340806,
+          "train_rating_count": 2,
+          "actual_neighbors": 2
+        },
+        {
+          "id": 11398,
+          "prediction": 5.775334186212613,
+          "train_rating_count": 1,
+          "actual_neighbors": 1
+        },
+        {
+          "id": 11286,
+          "prediction": 5.6653223281539615,
+          "train_rating_count": 3,
+          "actual_neighbors": 1
+        },
+        {
+          "id": 30055,
+          "prediction": 5.6653223281539615,
+          "train_rating_count": 2,
+          "actual_neighbors": 1
+        },
+        {
+          "id": 9043,
+          "prediction": 5.658177922962258,
+          "train_rating_count": 1,
+          "actual_neighbors": 1
+        },
+        {
+          "id": 13374,
+          "prediction": 5.658177922962258,
+          "train_rating_count": 1,
+          "actual_neighbors": 1
+        },
+        {
+          "id": 14012,
+          "prediction": 5.658177922962258,
+          "train_rating_count": 1,
+          "actual_neighbors": 1
+        }
+      ]
+    }
+  ]
+}

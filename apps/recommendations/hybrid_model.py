@@ -11,6 +11,7 @@ def combine_recommendations(content_ids, rating_ids, limit=10, content_weight=0.
     if limit <= 0:
         return []
 
+    # Объединение списков
     scores = {}
     for recommendations, weight in (
         (content_ids, content_weight),
@@ -28,7 +29,6 @@ def combine_recommendations(content_ids, rating_ids, limit=10, content_weight=0.
 def compare_recommendations(
     movies, known_by_user, hidden_by_user, model, content_weights, limit=10,
 ):
-    # Все методы используют известные оценки всех пользователей.
     community_counts = Counter(
         movie_id
         for rows in known_by_user.values()
@@ -48,7 +48,6 @@ def compare_recommendations(
         rated_ids = {movie_id for _, movie_id, _ in known_rows}
         liked_ids = [movie_id for _, movie_id, rating in known_rows if rating >= 4][-20:]
 
-        # В объединение передаём по 100 кандидатов, итоговый список — десять.
         content_ids = recommend_for_user(
             liked_ids, rated_ids, movies, limit=100,
             community_counts=community_counts, text_index=text_index,
@@ -57,6 +56,7 @@ def compare_recommendations(
             model, user_id, movies, rated_ids, limit=100,
         )
 
+        # Попадания
         for weight in content_weights:
             recommendations = combine_recommendations(
                 content_ids, rating_ids, limit=limit, content_weight=weight,
@@ -77,8 +77,7 @@ if __name__ == "__main__":
     catalog_ids = {movie["id"] for movie in movies}
     known_by_user, test_by_user = split_ratings(load_ratings(), catalog_ids)
 
-    # Из известных 80% отделяем последние 20% для выбора веса.
-    # Таким образом, по времени получаем примерно 64% / 16% / 20%.
+    # Валидация
     train_by_user, validation_by_user = split_ratings(known_by_user, catalog_ids)
     weights = (0.25, 0.5, 0.75)
 
@@ -95,7 +94,6 @@ if __name__ == "__main__":
             flush=True,
         )
 
-    # При равенстве результатов предпочитаем больший вклад прежнего алгоритма.
     selected_weight = max(weights, key=lambda weight: (validation_hits[weight], weight))
     print(f"По валидации выбран вес {selected_weight:.2f}.", flush=True)
 

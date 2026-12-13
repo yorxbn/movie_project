@@ -35,6 +35,7 @@ def recommend_similar(
         text_index = build_text_index(movies)
     index_ids, vectors = text_index
 
+    # Сравнение описаний
     similarity_by_id = {}
     if vectors is not None:
         target_index = index_ids.index(movie_id)
@@ -53,20 +54,24 @@ def recommend_similar(
         candidate_genres = candidate["genres"]
         score = description_weight * similarity_by_id.get(candidate_id, 0)
 
+        # Жанры
         for genre in target_genres:
             if genre in candidate_genres:
                 score += genre_weight
 
+        # режиссёры
         for director in target_directors:
             if director in candidate["directors"]:
                 score += director_weight
 
+        # Надбавка за популярность
         if score > 0:
             votes = candidate.get("external_vote_count") or 0
             if max_votes > 0:
                 score += popularity_weight * math.log1p(votes) / math.log1p(max_votes)
             rating = candidate.get("external_rating") or 0
             matches.append((candidate_id, score, rating))
+
 
     matches.sort(key=lambda match: (-match[1], -match[2], match[0]))
 
@@ -75,7 +80,7 @@ def recommend_similar(
         for candidate_id, score, rating in matches[:limit]
     ]
 
-
+# Популярные
 def popular_movies(movies, rated_ids, limit=10):
     candidates = [movie for movie in movies if movie["id"] not in rated_ids]
     candidates.sort(key=lambda movie: (-(movie.get("external_vote_count") or 0), movie["id"]))
@@ -89,6 +94,7 @@ def recommend_for_user(
     if text_index is None:
         text_index = build_text_index(movies)
 
+    # Подборки по любимым фильмам
     points = defaultdict(int)
     for liked_id in liked_ids:
         similar = recommend_similar(liked_id, movies, limit=per_movie, text_index=text_index)
@@ -100,6 +106,7 @@ def recommend_for_user(
     if not points:
         return popular_movies(movies, rated_ids, limit)
 
+    # Баллы и популярность у зрителей
     top_points = max(points.values())
     max_count = max(community_counts.values()) if community_counts else 0
     scores = {}

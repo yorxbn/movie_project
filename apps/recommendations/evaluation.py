@@ -38,6 +38,7 @@ def load_movies():
 
     return list(movies.values())
 
+# Понравившиеся фильмы
 def load_liked_movies():
     with open(DATA_DIR / "links_small.csv", encoding="utf-8", newline="") as file:
         tmdb_by_movielens = {
@@ -59,6 +60,7 @@ def hit_rate(movies, liked, limit=10, **weights):
     hits = 0
     checked = 0
     text_index = build_text_index(movies)
+    # проверка похожих фильмов
     for user_id, movie_ids in liked.items():
         movie_ids = sorted(movie_ids & catalog_ids)
         if len(movie_ids) < 2:
@@ -74,6 +76,7 @@ def hit_rate(movies, liked, limit=10, **weights):
     return hits / checked, checked
 
 
+# История оценок
 def load_ratings():
     with open(DATA_DIR / "links_small.csv", encoding="utf-8", newline="") as file:
         tmdb_by_movielens = {
@@ -97,6 +100,7 @@ def load_ratings():
 
 def for_you_hit_rate(movies, ratings, limit=10, known_share=0.8, max_liked=20):
     catalog_ids = {movie["id"] for movie in movies}
+    # Известные и скрытые оценки
     users = []
     for rows in ratings.values():
         rows = [row for row in rows if row[1] in catalog_ids]

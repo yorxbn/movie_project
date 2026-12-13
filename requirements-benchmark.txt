@@ -1,0 +1,5 @@
+# Только для отдельного сравнения; сайту Surprise не нужен.
+numpy==2.5.5
+scipy==1.18.1
+scikit-learn==1.9.1
+scikit-surprise==1.1.5

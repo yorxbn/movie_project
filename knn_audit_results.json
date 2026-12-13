@@ -1,0 +1,946 @@
+{
+  "protocol": {
+    "purpose": "Diagnostic sensitivity check, not parameter selection or an independent new test",
+    "train_ratings": 79589,
+    "test_ratings": 20221,
+    "catalog_movies": 9082,
+    "known_hidden_user_movie_overlap": 0,
+    "candidates": "Full catalog minus movies rated in train; ties resolved by ascending TMDB ID",
+    "surprise_training_records_match_exactly": true,
+    "surprise_known_users": 671,
+    "surprise_known_movies": 7707
+  },
+  "results": {
+    "our_mf": {
+      "raw": {
+        "rmse": 0.9935298139916244,
+        "test_ratings": 20221,
+        "hits": 150,
+        "users": 659,
+        "hit_rate_at_10": 0.2276176024279211,
+        "top_10_total_slots": 6590,
+        "top_10_raw_predictions_over_5": 61,
+        "mean_train_ratings_per_top_10_movie": 129.44704097116843,
+        "top_10_actual_neighbor_counts": {},
+        "user_2_example": [
+          {
+            "movie_id": 238,
+            "raw_prediction": 3.6781709405173797,
+            "train_rating_count": 173,
+            "actual_neighbors": null
+          },
+          {
+            "movie_id": 169813,
+            "raw_prediction": 3.6684953887386946,
+            "train_rating_count": 2,
+            "actual_neighbors": null
+          },
+          {
+            "movie_id": 10722,
+            "raw_prediction": 3.6660022999678414,
+            "train_rating_count": 2,
+            "actual_neighbors": null
+          },
+          {
+            "movie_id": 11802,
+            "raw_prediction": 3.6594972160212356,
+            "train_rating_count": 1,
+            "actual_neighbors": null
+          },
+          {
+            "movie_id": 49012,
+            "raw_prediction": 3.6580239907735663,
+            "train_rating_count": 2,
+            "actual_neighbors": null
+          },
+          {
+            "movie_id": 7978,
+            "raw_prediction": 3.6576284423065837,
+            "train_rating_count": 1,
+            "actual_neighbors": null
+          },
+          {
+            "movie_id": 994,
+            "raw_prediction": 3.6565390260374375,
+            "train_rating_count": 2,
+            "actual_neighbors": null
+          },
+          {
+            "movie_id": 11235,
+            "raw_prediction": 3.6564468604601,
+            "train_rating_count": 13,
+            "actual_neighbors": null
+          },
+          {
+            "movie_id": 103,
+            "raw_prediction": 3.6563516800026004,
+            "train_rating_count": 104,
+            "actual_neighbors": null
+          },
+          {
+            "movie_id": 40842,
+            "raw_prediction": 3.6557303447464853,
+            "train_rating_count": 6,
+            "actual_neighbors": null
+          }
+        ]
+      },
+      "clipped": {
+        "rmse": 0.9935182750959382,
+        "test_ratings": 20221,
+        "hits": 150,
+        "users": 659,
+        "hit_rate_at_10": 0.2276176024279211,
+        "top_10_total_slots": 6590,
+        "top_10_raw_predictions_over_5": 61,
+        "mean_train_ratings_per_top_10_movie": 129.4599393019727,
+        "top_10_actual_neighbor_counts": {},
+        "user_2_example": [
+          {
+            "movie_id": 238,
+            "raw_prediction": 3.6781709405173797,
+            "train_rating_count": 173,
+            "actual_neighbors": null
+          },
+          {
+            "movie_id": 169813,
+            "raw_prediction": 3.6684953887386946,
+            "train_rating_count": 2,
+            "actual_neighbors": null
+          },
+          {
+            "movie_id": 10722,
+            "raw_prediction": 3.6660022999678414,
+            "train_rating_count": 2,
+            "actual_neighbors": null
+          },
+          {
+            "movie_id": 11802,
+            "raw_prediction": 3.6594972160212356,
+            "train_rating_count": 1,
+            "actual_neighbors": null
+          },
+          {
+            "movie_id": 49012,
+            "raw_prediction": 3.6580239907735663,
+            "train_rating_count": 2,
+            "actual_neighbors": null
+          },
+          {
+            "movie_id": 7978,
+            "raw_prediction": 3.6576284423065837,
+            "train_rating_count": 1,
+            "actual_neighbors": null
+          },
+          {
+            "movie_id": 994,
+            "raw_prediction": 3.6565390260374375,
+            "train_rating_count": 2,
+            "actual_neighbors": null
+          },
+          {
+            "movie_id": 11235,
+            "raw_prediction": 3.6564468604601,
+            "train_rating_count": 13,
+            "actual_neighbors": null
+          },
+          {
+            "movie_id": 103,
+            "raw_prediction": 3.6563516800026004,
+            "train_rating_count": 104,
+            "actual_neighbors": null
+          },
+          {
+            "movie_id": 40842,
+            "raw_prediction": 3.6557303447464853,
+            "train_rating_count": 6,
+            "actual_neighbors": null
+          }
+        ]
+      }
+    },
+    "surprise_svd": {
+      "raw": {
+        "rmse": 0.9068940026312496,
+        "test_ratings": 20221,
+        "hits": 118,
+        "users": 659,
+        "hit_rate_at_10": 0.17905918057663125,
+        "top_10_total_slots": 6590,
+        "top_10_raw_predictions_over_5": 505,
+        "mean_train_ratings_per_top_10_movie": 85.72033383915023,
+        "top_10_actual_neighbor_counts": {},
+        "user_2_example": [
+          {
+            "movie_id": 488,
+            "raw_prediction": 4.622184036971951,
+            "train_rating_count": 40,
+            "actual_neighbors": null
+          },
+          {
+            "movie_id": 705,
+            "raw_prediction": 4.5814904865379855,
+            "train_rating_count": 32,
+            "actual_neighbors": null
+          },
+          {
+            "movie_id": 423,
+            "raw_prediction": 4.5694065464345535,
+            "train_rating_count": 50,
+            "actual_neighbors": null
+          },
+          {
+            "movie_id": 278,
+            "raw_prediction": 4.496137649817246,
+            "train_rating_count": 287,
+            "actual_neighbors": null
+          },
+          {
+            "movie_id": 3082,
+            "raw_prediction": 4.454947870306613,
+            "train_rating_count": 29,
+            "actual_neighbors": null
+          },
+          {
+            "movie_id": 1578,
+            "raw_prediction": 4.4258549966954135,
+            "train_rating_count": 46,
+            "actual_neighbors": null
+          },
+          {
+            "movie_id": 901,
+            "raw_prediction": 4.424309078899411,
+            "train_rating_count": 22,
+            "actual_neighbors": null
+          },
+          {
+            "movie_id": 11645,
+            "raw_prediction": 4.4236947653296275,
+            "train_rating_count": 24,
+            "actual_neighbors": null
+          },
+          {
+            "movie_id": 500,
+            "raw_prediction": 4.418679148993589,
+            "train_rating_count": 111,
+            "actual_neighbors": null
+          },
+          {
+            "movie_id": 832,
+            "raw_prediction": 4.410349650862893,
+            "train_rating_count": 21,
+            "actual_neighbors": null
+          }
+        ]
+      },
+      "clipped": {
+        "rmse": 0.9068625135398543,
+        "test_ratings": 20221,
+        "hits": 120,
+        "users": 659,
+        "hit_rate_at_10": 0.18209408194233687,
+        "top_10_total_slots": 6590,
+        "top_10_raw_predictions_over_5": 505,
+        "mean_train_ratings_per_top_10_movie": 86.62928679817905,
+        "top_10_actual_neighbor_counts": {},
+        "user_2_example": [
+          {
+            "movie_id": 488,
+            "raw_prediction": 4.622184036971951,
+            "train_rating_count": 40,
+            "actual_neighbors": null
+          },
+          {
+            "movie_id": 705,
+            "raw_prediction": 4.5814904865379855,
+            "train_rating_count": 32,
+            "actual_neighbors": null
+          },
+          {
+            "movie_id": 423,
+            "raw_prediction": 4.5694065464345535,
+            "train_rating_count": 50,
+            "actual_neighbors": null
+          },
+          {
+            "movie_id": 278,
+            "raw_prediction": 4.496137649817246,
+            "train_rating_count": 287,
+            "actual_neighbors": null
+          },
+          {
+            "movie_id": 3082,
+            "raw_prediction": 4.454947870306613,
+            "train_rating_count": 29,
+            "actual_neighbors": null
+          },
+          {
+            "movie_id": 1578,
+            "raw_prediction": 4.4258549966954135,
+            "train_rating_count": 46,
+            "actual_neighbors": null
+          },
+          {
+            "movie_id": 901,
+            "raw_prediction": 4.424309078899411,
+            "train_rating_count": 22,
+            "actual_neighbors": null
+          },
+          {
+            "movie_id": 11645,
+            "raw_prediction": 4.4236947653296275,
+            "train_rating_count": 24,
+            "actual_neighbors": null
+          },
+          {
+            "movie_id": 500,
+            "raw_prediction": 4.418679148993589,
+            "train_rating_count": 111,
+            "actual_neighbors": null
+          },
+          {
+            "movie_id": 832,
+            "raw_prediction": 4.410349650862893,
+            "train_rating_count": 21,
+            "actual_neighbors": null
+          }
+        ]
+      },
+      "parameters": {
+        "n_factors": 100,
+        "n_epochs": 20,
+        "random_state": 42
+      },
+      "rmse_verified_with_surprise_accuracy": true
+    },
+    "knn_original_pearson_min1": {
+      "raw": {
+        "rmse": 0.945061491536375,
+        "test_ratings": 20221,
+        "hits": 4,
+        "users": 659,
+        "hit_rate_at_10": 0.006069802731411229,
+        "top_10_total_slots": 6590,
+        "top_10_raw_predictions_over_5": 6454,
+        "mean_train_ratings_per_top_10_movie": 2.1490136570561456,
+        "top_10_actual_neighbor_counts": {
+          "1": 6275,
+          "2": 283,
+          "3": 25,
+          "4": 4,
+          "5": 2,
+          "6": 1
+        },
+        "user_2_example": [
+          {
+            "movie_id": 28178,
+            "raw_prediction": 6.2365405474973015,
+            "train_rating_count": 5,
+            "actual_neighbors": 1
+          },
+          {
+            "movie_id": 91551,
+            "raw_prediction": 6.2365405474973015,
+            "train_rating_count": 1,
+            "actual_neighbors": 1
+          },
+          {
+            "movie_id": 203833,
+            "raw_prediction": 6.2365405474973015,
+            "train_rating_count": 1,
+            "actual_neighbors": 1
+          },
+          {
+            "movie_id": 13976,
+            "raw_prediction": 5.953139863825328,
+            "train_rating_count": 1,
+            "actual_neighbors": 1
+          },
+          {
+            "movie_id": 16307,
+            "raw_prediction": 5.953139863825328,
+            "train_rating_count": 2,
+            "actual_neighbors": 1
+          },
+          {
+            "movie_id": 18415,
+            "raw_prediction": 5.953139863825328,
+            "train_rating_count": 2,
+            "actual_neighbors": 1
+          },
+          {
+            "movie_id": 1496,
+            "raw_prediction": 5.660229111590288,
+            "train_rating_count": 1,
+            "actual_neighbors": 1
+          },
+          {
+            "movie_id": 8424,
+            "raw_prediction": 5.660229111590288,
+            "train_rating_count": 1,
+            "actual_neighbors": 1
+          },
+          {
+            "movie_id": 39002,
+            "raw_prediction": 5.660229111590288,
+            "train_rating_count": 2,
+            "actual_neighbors": 1
+          },
+          {
+            "movie_id": 41394,
+            "raw_prediction": 5.660229111590288,
+            "train_rating_count": 1,
+            "actual_neighbors": 1
+          }
+        ]
+      },
+      "clipped": {
+        "rmse": 0.9429618565699486,
+        "test_ratings": 20221,
+        "hits": 15,
+        "users": 659,
+        "hit_rate_at_10": 0.02276176024279211,
+        "top_10_total_slots": 6590,
+        "top_10_raw_predictions_over_5": 6454,
+        "mean_train_ratings_per_top_10_movie": 9.270713201820941,
+        "top_10_actual_neighbor_counts": {
+          "1": 4175,
+          "2": 1020,
+          "3": 435,
+          "4": 233,
+          "5": 144,
+          "6": 90,
+          "7": 93,
+          "8": 58,
+          "9": 46,
+          "10": 39,
+          "11": 17,
+          "12": 17,
+          "13": 20,
+          "14": 6,
+          "15": 10,
+          "16": 5,
+          "17": 6,
+          "18": 5,
+          "19": 3,
+          "20": 7,
+          "21": 1,
+          "22": 3,
+          "23": 4,
+          "24": 2,
+          "25": 1,
+          "26": 5,
+          "27": 3,
+          "28": 2,
+          "29": 8,
+          "30": 3,
+          "31": 2,
+          "32": 3,
+          "33": 2,
+          "34": 2,
+          "35": 2,
+          "36": 1,
+          "37": 4,
+          "38": 5,
+          "39": 3,
+          "40": 105
+        },
+        "user_2_example": [
+          {
+            "movie_id": 669,
+            "raw_prediction": 5.1632964022410865,
+            "train_rating_count": 1,
+            "actual_neighbors": 1
+          },
+          {
+            "movie_id": 701,
+            "raw_prediction": 5.1632964022410865,
+            "train_rating_count": 1,
+            "actual_neighbors": 1
+          },
+          {
+            "movie_id": 1496,
+            "raw_prediction": 5.660229111590288,
+            "train_rating_count": 1,
+            "actual_neighbors": 1
+          },
+          {
+            "movie_id": 4689,
+            "raw_prediction": 5.156449689409058,
+            "train_rating_count": 1,
+            "actual_neighbors": 1
+          },
+          {
+            "movie_id": 5991,
+            "raw_prediction": 5.1632964022410865,
+            "train_rating_count": 1,
+            "actual_neighbors": 1
+          },
+          {
+            "movie_id": 6936,
+            "raw_prediction": 5.011786522885737,
+            "train_rating_count": 1,
+            "actual_neighbors": 1
+          },
+          {
+            "movie_id": 8424,
+            "raw_prediction": 5.660229111590288,
+            "train_rating_count": 1,
+            "actual_neighbors": 1
+          },
+          {
+            "movie_id": 10227,
+            "raw_prediction": 5.14128928419179,
+            "train_rating_count": 2,
+            "actual_neighbors": 2
+          },
+          {
+            "movie_id": 10785,
+            "raw_prediction": 5.1125126424133045,
+            "train_rating_count": 2,
+            "actual_neighbors": 1
+          },
+          {
+            "movie_id": 10894,
+            "raw_prediction": 5.156138075539776,
+            "train_rating_count": 2,
+            "actual_neighbors": 2
+          }
+        ]
+      },
+      "parameters": {
+        "k": 40,
+        "min_k": 1,
+        "sim_options": {
+          "name": "pearson_baseline",
+          "user_based": true
+        }
+      },
+      "rmse_verified_with_surprise_accuracy": true,
+      "hit_count_verified_with_original_evaluator": true
+    },
+    "knn_default_msd_min1": {
+      "raw": {
+        "rmse": 0.9262274591811124,
+        "test_ratings": 20221,
+        "hits": 0,
+        "users": 659,
+        "hit_rate_at_10": 0.0,
+        "top_10_total_slots": 6590,
+        "top_10_raw_predictions_over_5": 6527,
+        "mean_train_ratings_per_top_10_movie": 1.04051593323217,
+        "top_10_actual_neighbor_counts": {
+          "1": 6534,
+          "2": 56
+        },
+        "user_2_example": [
+          {
+            "movie_id": 11828,
+            "raw_prediction": 6.3696126574026,
+            "train_rating_count": 1,
+            "actual_neighbors": 1
+          },
+          {
+            "movie_id": 18905,
+            "raw_prediction": 6.3696126574026,
+            "train_rating_count": 1,
+            "actual_neighbors": 1
+          },
+          {
+            "movie_id": 47686,
+            "raw_prediction": 6.3696126574026,
+            "train_rating_count": 1,
+            "actual_neighbors": 1
+          },
+          {
+            "movie_id": 55936,
+            "raw_prediction": 6.3696126574026,
+            "train_rating_count": 1,
+            "actual_neighbors": 1
+          },
+          {
+            "movie_id": 62695,
+            "raw_prediction": 6.3696126574026,
+            "train_rating_count": 1,
+            "actual_neighbors": 1
+          },
+          {
+            "movie_id": 83500,
+            "raw_prediction": 6.3696126574026,
+            "train_rating_count": 1,
+            "actual_neighbors": 1
+          },
+          {
+            "movie_id": 91551,
+            "raw_prediction": 6.2365405474973015,
+            "train_rating_count": 1,
+            "actual_neighbors": 1
+          },
+          {
+            "movie_id": 203833,
+            "raw_prediction": 6.2365405474973015,
+            "train_rating_count": 1,
+            "actual_neighbors": 1
+          },
+          {
+            "movie_id": 13976,
+            "raw_prediction": 5.953139863825328,
+            "train_rating_count": 1,
+            "actual_neighbors": 1
+          },
+          {
+            "movie_id": 10613,
+            "raw_prediction": 5.888298780711505,
+            "train_rating_count": 1,
+            "actual_neighbors": 1
+          }
+        ]
+      },
+      "clipped": {
+        "rmse": 0.9249177512870731,
+        "test_ratings": 20221,
+        "hits": 1,
+        "users": 659,
+        "hit_rate_at_10": 0.0015174506828528073,
+        "top_10_total_slots": 6590,
+        "top_10_raw_predictions_over_5": 6527,
+        "mean_train_ratings_per_top_10_movie": 2.9843702579666163,
+        "top_10_actual_neighbor_counts": {
+          "1": 5417,
+          "2": 790,
+          "3": 133,
+          "4": 35,
+          "5": 44,
+          "6": 16,
+          "7": 3,
+          "8": 8,
+          "9": 6,
+          "10": 4,
+          "11": 5,
+          "12": 3,
+          "14": 1,
+          "15": 1,
+          "16": 2,
+          "17": 10,
+          "18": 7,
+          "19": 1,
+          "21": 4,
+          "22": 13,
+          "23": 10,
+          "24": 3,
+          "25": 1,
+          "26": 2,
+          "27": 4,
+          "33": 1,
+          "34": 1,
+          "37": 2,
+          "38": 1,
+          "39": 2,
+          "40": 60
+        },
+        "user_2_example": [
+          {
+            "movie_id": 669,
+            "raw_prediction": 5.1632964022410865,
+            "train_rating_count": 1,
+            "actual_neighbors": 1
+          },
+          {
+            "movie_id": 701,
+            "raw_prediction": 5.1632964022410865,
+            "train_rating_count": 1,
+            "actual_neighbors": 1
+          },
+          {
+            "movie_id": 897,
+            "raw_prediction": 5.03633926337174,
+            "train_rating_count": 2,
+            "actual_neighbors": 1
+          },
+          {
+            "movie_id": 1496,
+            "raw_prediction": 5.660229111590288,
+            "train_rating_count": 1,
+            "actual_neighbors": 1
+          },
+          {
+            "movie_id": 4193,
+            "raw_prediction": 5.5212823167885645,
+            "train_rating_count": 1,
+            "actual_neighbors": 1
+          },
+          {
+            "movie_id": 4689,
+            "raw_prediction": 5.156449689409058,
+            "train_rating_count": 1,
+            "actual_neighbors": 1
+          },
+          {
+            "movie_id": 5991,
+            "raw_prediction": 5.1632964022410865,
+            "train_rating_count": 1,
+            "actual_neighbors": 1
+          },
+          {
+            "movie_id": 6936,
+            "raw_prediction": 5.011786522885737,
+            "train_rating_count": 1,
+            "actual_neighbors": 1
+          },
+          {
+            "movie_id": 8424,
+            "raw_prediction": 5.660229111590288,
+            "train_rating_count": 1,
+            "actual_neighbors": 1
+          },
+          {
+            "movie_id": 9043,
+            "raw_prediction": 5.477577878801417,
+            "train_rating_count": 1,
+            "actual_neighbors": 1
+          }
+        ]
+      },
+      "parameters": {
+        "k": 40,
+        "min_k": 1,
+        "sim_options": {
+          "user_based": true
+        }
+      },
+      "rmse_verified_with_surprise_accuracy": true
+    },
+    "knn_pearson_min5": {
+      "raw": {
+        "rmse": 0.9135363858289162,
+        "test_ratings": 20221,
+        "hits": 42,
+        "users": 659,
+        "hit_rate_at_10": 0.0637329286798179,
+        "top_10_total_slots": 6590,
+        "top_10_raw_predictions_over_5": 2007,
+        "mean_train_ratings_per_top_10_movie": 22.53672230652504,
+        "top_10_actual_neighbor_counts": {
+          "5": 2157,
+          "6": 1295,
+          "7": 867,
+          "8": 614,
+          "9": 410,
+          "10": 286,
+          "11": 210,
+          "12": 125,
+          "13": 87,
+          "14": 77,
+          "15": 66,
+          "16": 54,
+          "17": 42,
+          "18": 30,
+          "19": 20,
+          "20": 23,
+          "21": 13,
+          "22": 12,
+          "23": 16,
+          "24": 5,
+          "25": 14,
+          "26": 5,
+          "27": 7,
+          "28": 9,
+          "29": 5,
+          "30": 3,
+          "31": 5,
+          "32": 3,
+          "33": 2,
+          "34": 6,
+          "35": 4,
+          "36": 3,
+          "37": 2,
+          "38": 2,
+          "39": 2,
+          "40": 109
+        },
+        "user_2_example": [
+          {
+            "movie_id": 21734,
+            "raw_prediction": 4.793873488675281,
+            "train_rating_count": 10,
+            "actual_neighbors": 6
+          },
+          {
+            "movie_id": 25188,
+            "raw_prediction": 4.736979229456083,
+            "train_rating_count": 15,
+            "actual_neighbors": 8
+          },
+          {
+            "movie_id": 27103,
+            "raw_prediction": 4.730647682962573,
+            "train_rating_count": 10,
+            "actual_neighbors": 6
+          },
+          {
+            "movie_id": 11787,
+            "raw_prediction": 4.72351944134393,
+            "train_rating_count": 15,
+            "actual_neighbors": 9
+          },
+          {
+            "movie_id": 10835,
+            "raw_prediction": 4.691715095561795,
+            "train_rating_count": 11,
+            "actual_neighbors": 5
+          },
+          {
+            "movie_id": 5769,
+            "raw_prediction": 4.676249639072641,
+            "train_rating_count": 11,
+            "actual_neighbors": 5
+          },
+          {
+            "movie_id": 705,
+            "raw_prediction": 4.670661960967097,
+            "train_rating_count": 32,
+            "actual_neighbors": 16
+          },
+          {
+            "movie_id": 3090,
+            "raw_prediction": 4.655007632489512,
+            "train_rating_count": 24,
+            "actual_neighbors": 10
+          },
+          {
+            "movie_id": 10548,
+            "raw_prediction": 4.646961617226295,
+            "train_rating_count": 15,
+            "actual_neighbors": 7
+          },
+          {
+            "movie_id": 532,
+            "raw_prediction": 4.609444131422284,
+            "train_rating_count": 49,
+            "actual_neighbors": 21
+          }
+        ]
+      },
+      "clipped": {
+        "rmse": 0.9134200919917308,
+        "test_ratings": 20221,
+        "hits": 49,
+        "users": 659,
+        "hit_rate_at_10": 0.07435508345978756,
+        "top_10_total_slots": 6590,
+        "top_10_raw_predictions_over_5": 2007,
+        "mean_train_ratings_per_top_10_movie": 26.72928679817906,
+        "top_10_actual_neighbor_counts": {
+          "5": 1959,
+          "6": 1226,
+          "7": 847,
+          "8": 605,
+          "9": 424,
+          "10": 299,
+          "11": 209,
+          "12": 132,
+          "13": 97,
+          "14": 86,
+          "15": 69,
+          "16": 57,
+          "17": 51,
+          "18": 35,
+          "19": 29,
+          "20": 30,
+          "21": 18,
+          "22": 18,
+          "23": 18,
+          "24": 12,
+          "25": 14,
+          "26": 14,
+          "27": 13,
+          "28": 10,
+          "29": 14,
+          "30": 6,
+          "31": 7,
+          "32": 8,
+          "33": 3,
+          "34": 10,
+          "35": 7,
+          "36": 5,
+          "37": 7,
+          "38": 7,
+          "39": 8,
+          "40": 236
+        },
+        "user_2_example": [
+          {
+            "movie_id": 21734,
+            "raw_prediction": 4.793873488675281,
+            "train_rating_count": 10,
+            "actual_neighbors": 6
+          },
+          {
+            "movie_id": 25188,
+            "raw_prediction": 4.736979229456083,
+            "train_rating_count": 15,
+            "actual_neighbors": 8
+          },
+          {
+            "movie_id": 27103,
+            "raw_prediction": 4.730647682962573,
+            "train_rating_count": 10,
+            "actual_neighbors": 6
+          },
+          {
+            "movie_id": 11787,
+            "raw_prediction": 4.72351944134393,
+            "train_rating_count": 15,
+            "actual_neighbors": 9
+          },
+          {
+            "movie_id": 10835,
+            "raw_prediction": 4.691715095561795,
+            "train_rating_count": 11,
+            "actual_neighbors": 5
+          },
+          {
+            "movie_id": 5769,
+            "raw_prediction": 4.676249639072641,
+            "train_rating_count": 11,
+            "actual_neighbors": 5
+          },
+          {
+            "movie_id": 705,
+            "raw_prediction": 4.670661960967097,
+            "train_rating_count": 32,
+            "actual_neighbors": 16
+          },
+          {
+            "movie_id": 3090,
+            "raw_prediction": 4.655007632489512,
+            "train_rating_count": 24,
+            "actual_neighbors": 10
+          },
+          {
+            "movie_id": 10548,
+            "raw_prediction": 4.646961617226295,
+            "train_rating_count": 15,
+            "actual_neighbors": 7
+          },
+          {
+            "movie_id": 532,
+            "raw_prediction": 4.609444131422284,
+            "train_rating_count": 49,
+            "actual_neighbors": 21
+          }
+        ]
+      },
+      "parameters": {
+        "k": 40,
+        "min_k": 5,
+        "sim_options": {
+          "name": "pearson_baseline",
+          "user_based": true
+        }
+      },
+      "rmse_verified_with_surprise_accuracy": true
+    }
+  },
+  "experiment_date": "2026-12-13"
+}
