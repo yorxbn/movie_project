@@ -20,6 +20,7 @@ def load_movies():
             genres = ast.literal_eval(row["genres"]) if row["genres"] else []
             movies[int(row["id"])] = {
                 "id": int(row["id"]),
+                "title": row["title"],
                 "genres": [item["name"] for item in genres],
                 "directors": [],
                 "description": row["overview"],
