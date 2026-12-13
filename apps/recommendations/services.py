@@ -3,14 +3,22 @@ from django.db.models import Count
 from apps.ratings.models import Rating
 from .model import build_text_index, recommend_for_user, recommend_similar
 
-_text_index = None
+_text_index_cache = None
 
 
 def get_text_index(catalog):
-    global _text_index
-    if _text_index is None or len(_text_index[0]) != len(catalog):
-        _text_index = build_text_index(catalog)
-    return _text_index
+    global _text_index_cache
+    cache_key = tuple(
+        (movie["id"], movie.get("description") or "")
+        for movie in catalog
+    )
+    cached = _text_index_cache
+    if cached is not None and cached[0] == cache_key:
+        return cached[1]
+
+    text_index = build_text_index(catalog)
+    _text_index_cache = (cache_key, text_index)
+    return text_index
 
 
 def get_recommendations(movie_id, movies, limit=5):
